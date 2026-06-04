@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MomPlay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+
+<div class="device">
+  <div class="notch"></div>
+  <div class="screen-frame">
+    <div class="statusbar">
+      <span class="sb-time">9:41</span>
+      <div class="sb-icons">
+        <svg width="15" height="11" viewBox="0 0 16 11" fill="white"><rect x="0" y="6" width="2.5" height="5" rx="1"/><rect x="4" y="4" width="2.5" height="7" rx="1"/><rect x="8" y="2" width="2.5" height="9" rx="1"/><rect x="12" y="0" width="2.5" height="11" rx="1"/></svg>
+        <svg width="16" height="12" viewBox="0 0 24 18" fill="none" stroke="white" stroke-width="2"><path d="M2 6C7 1 17 1 22 6"/><path d="M5.5 9.5C8.5 6.5 15.5 6.5 18.5 9.5"/><path d="M9 13C10.5 11.5 13.5 11.5 15 13"/><circle cx="12" cy="16" r="1.2" fill="white"/></svg>
+        <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x="0.5" y="0.5" width="20" height="11" rx="3" stroke="white" opacity="0.5"/><rect x="2" y="2" width="16" height="8" rx="1.5" fill="white"/><rect x="21.5" y="4" width="1.5" height="4" rx="0.75" fill="white" opacity="0.5"/></svg>
+      </div>
+    </div>
+
+    <!-- ════════ LOGIN ════════ -->
+    <section class="screen active" id="s-login">
+      <div class="login-bg">
+        <div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+        <div class="login-card">
+          <div class="login-logo">
+            <div class="login-logo-circle">
+              <svg width="26" height="26" viewBox="0 0 32 32" fill="none"><polygon points="8,5 27,16 8,27" fill="white"/></svg>
+            </div>
+            <div class="login-logo-text">MomPlay</div>
+            <div class="login-logo-sub">Juega facil, relajate mas</div>
+          </div>
+
+          <div class="fg" id="login-email-group">
+            <label class="fg-label">Correo electronico</label>
+            <div class="fg-input-wrap">
+              <input type="email" id="login-email" class="fg-input" placeholder="nombre@correo.com" autocomplete="off" />
+              <span class="fg-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg></span>
+            </div>
+            <div class="login-error" id="login-error">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              Ingresa un correo valido. Ejemplo: <strong>nombre@correo.com</strong>
+            </div>
+          </div>
+
+          <div class="fg">
+            <label class="fg-label">Contrasena</label>
+            <div class="fg-input-wrap">
+              <input type="password" id="login-pass" class="fg-input" placeholder="Tu contrasena" />
+              <button class="fg-eye" id="login-eye" type="button" aria-label="Mostrar contrasena">
+                <svg id="eye-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <button class="btn-primary" id="login-btn">Iniciar sesion</button>
+          <button class="btn-outline" onclick="navigate('home')">Crear cuenta</button>
+          <a class="link-sm" href="#" onclick="return false">Olvidaste tu contrasena?</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════ HOME ════════ -->
+    <section class="screen" id="s-home">
+      <div class="topbar grad">
+        <div class="tb-greet">Hola, Maria</div>
+        <div class="tb-title">A que jugamos hoy?</div>
+        <div class="search-trigger" onclick="navigate('search')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span>Buscar juegos...</span>
+        </div>
+      </div>
+      <div class="scroll">
+        <div class="chips">
+          <div class="chip active" data-filter="all"><span class="chip-main">Todos</span></div>
+          <div class="chip" data-filter="relax"><span class="chip-main">Cozy</span><span class="chip-sub">Tranquilos y sin presion</span></div>
+          <div class="chip" data-filter="quick"><span class="chip-main">Casual</span><span class="chip-sub">Faciles de aprender</span></div>
+          <div class="chip" data-filter="story"><span class="chip-main">Con historia</span><span class="chip-sub">Narrativa y personajes</span></div>
+          <div class="chip" data-filter="coop"><span class="chip-main">Cooperativo</span><span class="chip-sub">Juega con alguien</span></div>
+          <div class="chip" data-filter="duration"><span class="chip-main">Duracion</span><span class="chip-sub">Filtrar por tiempo</span></div>
+        </div>
+        <div class="dur-panel" id="dur-panel">
+          <div class="dur-title">Duracion por sesion</div>
+          <label class="dur-opt"><input type="radio" name="dur" value="15"> Menos de 15 minutos</label>
+          <label class="dur-opt"><input type="radio" name="dur" value="30"> Entre 15 y 30 minutos</label>
+          <label class="dur-opt"><input type="radio" name="dur" value="60"> Entre 30 y 60 minutos</label>
+          <label class="dur-opt"><input type="radio" name="dur" value="more"> Mas de 60 minutos</label>
+        </div>
+
+        <div class="sec"><span class="sec-title">Sesion rapida</span><button class="sec-link" onclick="navigate('store')">Ver todas</button></div>
+        <div class="grid2" id="home-quick"></div>
+
+        <div class="sec"><span class="sec-title">En tendencia</span><button class="sec-link" onclick="navigate('store')">Ver todas</button></div>
+        <div class="hscroll" id="home-trending"></div>
+
+        <div class="sec"><span class="sec-title">Recomendado para ti</span></div>
+        <div class="vlist" id="home-rec"></div>
+        <div class="spacer"></div>
+      </div>
+      <nav class="tabbar">
+        <button class="tab active" data-screen="home" onclick="navigate('home')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Inicio</span></button>
+        <button class="tab" data-screen="store" onclick="navigate('store')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span>Tienda</span></button>
+        <button class="tab" data-screen="games" onclick="navigate('games')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>Mis juegos</span></button>
+        <button class="tab" data-screen="profile" onclick="navigate('profile')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Perfil</span></button>
+      </nav>
+    </section>
+
+    <!-- ════════ STORE ════════ -->
+    <section class="screen" id="s-store">
+      <div class="topbar grad">
+        <div class="tb-title">Tienda</div>
+        <div class="search-trigger" onclick="navigate('search')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span>Buscar juegos...</span>
+        </div>
+      </div>
+      <div class="scroll">
+        <div class="chips">
+          <div class="chip active" data-sfilter="ofertas"><span class="chip-main">Ofertas</span></div>
+          <div class="chip" data-sfilter="gratuitos"><span class="chip-main">Gratuitos</span></div>
+          <div class="chip" data-sfilter="novedades"><span class="chip-main">Novedades</span></div>
+          <div class="chip" data-sfilter="top"><span class="chip-main">Mejor valorados</span></div>
+          <div class="chip" data-sfilter="relajante"><span class="chip-main">Cozy</span><span class="chip-sub">Tranquilos y sin presion</span></div>
+          <div class="chip" data-sfilter="puzzle"><span class="chip-main">Casual</span><span class="chip-sub">Faciles de aprender</span></div>
+        </div>
+        <div class="sec"><span class="sec-title">Ofertas destacadas</span><button class="sec-link">Ver todas</button></div>
+        <div class="store-feat" id="store-feat"></div>
+        <div class="sec"><span class="sec-title">Todos los juegos</span></div>
+        <div class="tilegrid" id="store-all"></div>
+        <div class="spacer"></div>
+      </div>
+      <div class="toast" id="store-toast">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+        <span class="toast-text">Juego guardado en tu lista</span>
+      </div>
+      <nav class="tabbar">
+        <button class="tab" data-screen="home" onclick="navigate('home')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Inicio</span></button>
+        <button class="tab active" data-screen="store" onclick="navigate('store')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span>Tienda</span></button>
+        <button class="tab" data-screen="games" onclick="navigate('games')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>Mis juegos</span></button>
+        <button class="tab" data-screen="profile" onclick="navigate('profile')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Perfil</span></button>
+      </nav>
+    </section>
+
+    <!-- ════════ SEARCH ════════ -->
+    <section class="screen" id="s-search">
+      <div class="search-bar">
+        <button class="search-back" onclick="goBack()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <input type="text" class="search-field" id="search-input" placeholder="Buscar juegos..." oninput="onSearch(this.value)" />
+        <button class="search-clear" onclick="clearSearch()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="scroll" style="padding-top:8px">
+        <div class="search-empty" id="search-empty">
+          <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#CCC4DE" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <p>Escribe para buscar entre 18 juegos</p>
+        </div>
+        <div class="vlist" id="search-results" style="display:none"></div>
+        <div class="spacer"></div>
+      </div>
+    </section>
+
+    <!-- ════════ MY GAMES ════════ -->
+    <section class="screen" id="s-games">
+      <div class="topbar grad">
+        <div class="tb-title">Mis juegos</div>
+        <div class="tb-sub" id="games-count">5 juegos en tu biblioteca</div>
+      </div>
+      <div class="scroll">
+        <div class="stats">
+          <div class="stat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7B3FA0" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg><div class="stat-num" data-target="5">0</div><div class="stat-lbl">Juegos</div></div>
+          <div class="stat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7B3FA0" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><div class="stat-num" data-target="35" data-suffix="h">0h</div><div class="stat-lbl">Horas jugadas</div></div>
+          <div class="stat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7B3FA0" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg><div class="stat-num" data-target="12">0</div><div class="stat-lbl">Logros</div></div>
+        </div>
+        <div class="sec"><span class="sec-title">Recientes</span><button class="sec-link">Ver todos</button></div>
+        <div id="games-recent"></div>
+        <div class="sec"><span class="sec-title">Favoritos</span></div>
+        <div class="favgrid" id="games-fav"></div>
+        <div class="spacer"></div>
+      </div>
+      <nav class="tabbar">
+        <button class="tab" data-screen="home" onclick="navigate('home')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Inicio</span></button>
+        <button class="tab" data-screen="store" onclick="navigate('store')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span>Tienda</span></button>
+        <button class="tab active" data-screen="games" onclick="navigate('games')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>Mis juegos</span></button>
+        <button class="tab" data-screen="profile" onclick="navigate('profile')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Perfil</span></button>
+      </nav>
+    </section>
+
+    <!-- ════════ PROFILE ════════ -->
+    <section class="screen" id="s-profile">
+      <div class="profile-hd">
+        <div class="profile-avatar"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <div class="profile-name">Maria Lopez</div>
+        <div class="profile-email">maria.lopez@email.com</div>
+        <div class="profile-badge">Miembro desde 2024</div>
+      </div>
+      <div class="scroll" style="padding-top:0">
+        <div class="stats" style="margin-top:14px">
+          <div class="stat"><div class="stat-num">5</div><div class="stat-lbl">Juegos</div></div>
+          <div class="stat"><div class="stat-num">35h</div><div class="stat-lbl">Horas</div></div>
+          <div class="stat"><div class="stat-num">12</div><div class="stat-lbl">Logros</div></div>
+        </div>
+        <div class="sec" style="margin-top:14px"><span class="sec-title">Actividad reciente</span></div>
+        <div class="act-list" id="profile-activity"></div>
+
+        <div class="menu-lbl">CUENTA</div>
+        <div class="menu">
+          <div class="menu-row" onclick="ripple(this)"><div class="menu-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7B3FA0" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><span class="menu-txt">Editar perfil</span><svg class="menu-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+          <div class="menu-row" onclick="ripple(this)"><div class="menu-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7B3FA0" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div><span class="menu-txt">Notificaciones</span><svg class="menu-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+          <div class="menu-row" onclick="ripple(this)"><div class="menu-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7B3FA0" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div><span class="menu-txt">Metodos de pago</span><svg class="menu-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+        </div>
+
+        <div class="menu-lbl">PREFERENCIAS</div>
+        <div class="menu">
+          <div class="menu-row" onclick="ripple(this)"><div class="menu-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7B3FA0" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M16.24 7.76a6 6 0 0 1 0 8.49M4.93 19.07a10 10 0 0 1 0-14.14M7.76 16.24a6 6 0 0 1 0-8.49"/></svg></div><span class="menu-txt">Apariencia</span><svg class="menu-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+          <div class="menu-row" onclick="ripple(this)"><div class="menu-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7B3FA0" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><span class="menu-txt">Control parental</span><svg class="menu-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+          <div class="menu-row" onclick="ripple(this)"><div class="menu-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#7B3FA0" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div><span class="menu-txt">Configuracion</span><svg class="menu-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+        </div>
+
+        <div class="menu" style="margin-top:10px">
+          <div class="menu-row danger" onclick="navigate('login')"><div class="menu-ic red"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E04545" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></div><span class="menu-txt" style="color:#E04545">Cerrar sesion</span></div>
+        </div>
+        <div class="spacer"></div>
+      </div>
+      <nav class="tabbar">
+        <button class="tab" data-screen="home" onclick="navigate('home')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Inicio</span></button>
+        <button class="tab" data-screen="store" onclick="navigate('store')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span>Tienda</span></button>
+        <button class="tab" data-screen="games" onclick="navigate('games')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>Mis juegos</span></button>
+        <button class="tab active" data-screen="profile" onclick="navigate('profile')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Perfil</span></button>
+      </nav>
+    </section>
+
+    <!-- ════════ DETAIL ════════ -->
+    <section class="screen" id="s-detail">
+      <div class="detail-hero" id="detail-hero">
+        <img class="detail-hero-img" id="detail-hero-img" alt="" />
+        <div class="detail-hero-overlay"></div>
+        <button class="back-btn" onclick="goBack()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <div class="detail-hero-content">
+          <div class="detail-title" id="detail-title">Stardew Valley</div>
+          <div class="detail-meta">
+            <span class="detail-rating" id="detail-rating">4.9</span>
+            <span id="detail-stars"></span>
+            <span class="detail-reviews" id="detail-reviews">(1,240)</span>
+            <span class="detail-time-badge" id="detail-time">20 min por sesion</span>
+          </div>
+        </div>
+      </div>
+      <div class="scroll" style="padding-top:0">
+        <div class="detail-tags" id="detail-tags"></div>
+        <div class="detail-price-row">
+          <div>
+            <div class="detail-price-lbl">Precio</div>
+            <div class="detail-price-val" id="detail-price">$7.49</div>
+          </div>
+          <div class="detail-actions">
+            <button class="btn-save-detail" id="detail-save" onclick="saveDetail()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg> Guardar en mi lista</button>
+            <button class="btn-play-detail" onclick="navigate('games')"><svg viewBox="0 0 24 24" fill="white" width="14" height="14"><polygon points="5 3 19 12 5 21 5 3"/></svg> Jugar</button>
+          </div>
+        </div>
+        <div class="detail-prog" id="detail-prog">
+          <div class="prog-head"><span class="prog-lbl">Tu progreso completado</span><span class="prog-pct" id="detail-pct">65%</span></div>
+          <div class="detail-bar-track"><div class="detail-bar" id="detail-bar" data-w="65"></div></div>
+          <div class="detail-tip" id="detail-tip">65% del contenido principal explorado</div>
+        </div>
+        <div class="sec" style="padding:0 15px;margin-top:14px"><span class="sec-title">Descripcion</span></div>
+        <p class="detail-desc" id="detail-desc"></p>
+        <div class="sec" style="padding:0 15px;margin-top:14px"><span class="sec-title">Capturas</span></div>
+        <div class="shots" id="detail-shots"></div>
+        <div class="sec" style="padding:0 15px;margin-top:14px"><span class="sec-title">Juegos similares</span></div>
+        <div class="hscroll" id="detail-similar" style="padding:0 15px 8px"></div>
+        <div style="height:24px"></div>
+      </div>
+      <div class="toast" id="detail-toast">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+        <span class="toast-text">Guardado en tu lista</span>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/covers.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
